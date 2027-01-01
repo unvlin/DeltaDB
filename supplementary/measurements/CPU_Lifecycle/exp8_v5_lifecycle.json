@@ -1,0 +1,346 @@
+{
+  "experiment": "exp8_v5_lifecycle",
+  "protocol": "Manifest-as-Commit-Point Protocol A + Unified reopen_tenant_store",
+  "all_passed": true,
+  "elapsed_seconds": 3.632,
+  "crash_9point_matrix": {
+    "passed": true,
+    "total_points": 9,
+    "rows": [
+      {
+        "point_id": 1,
+        "crash_point": "before_wal_write",
+        "committed_before_crash": false,
+        "wal_bytes_before_recovery": 4002476,
+        "wal_bytes_after_recovery": 4002476,
+        "uncommitted_bytes_truncated": 0,
+        "recovered_manifest_lsn": 12,
+        "recovered_T": 12,
+        "retry_request_id": "12",
+        "retry_deduplicated": false,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      },
+      {
+        "point_id": 2,
+        "crash_point": "half_wal_write",
+        "committed_before_crash": false,
+        "wal_bytes_before_recovery": 4002520,
+        "wal_bytes_after_recovery": 4002476,
+        "uncommitted_bytes_truncated": 44,
+        "recovered_manifest_lsn": 12,
+        "recovered_T": 12,
+        "retry_request_id": "12",
+        "retry_deduplicated": false,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      },
+      {
+        "point_id": 3,
+        "crash_point": "after_wal_write_before_fsync",
+        "committed_before_crash": false,
+        "wal_bytes_before_recovery": 4335902,
+        "wal_bytes_after_recovery": 4002476,
+        "uncommitted_bytes_truncated": 333426,
+        "recovered_manifest_lsn": 12,
+        "recovered_T": 12,
+        "retry_request_id": "12",
+        "retry_deduplicated": false,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      },
+      {
+        "point_id": 4,
+        "crash_point": "after_wal_fsync_before_manifest",
+        "committed_before_crash": false,
+        "wal_bytes_before_recovery": 4335902,
+        "wal_bytes_after_recovery": 4002476,
+        "uncommitted_bytes_truncated": 333426,
+        "recovered_manifest_lsn": 12,
+        "recovered_T": 12,
+        "retry_request_id": "12",
+        "retry_deduplicated": false,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      },
+      {
+        "point_id": 5,
+        "crash_point": "after_manifest_tmp_write_before_replace",
+        "committed_before_crash": false,
+        "wal_bytes_before_recovery": 4335902,
+        "wal_bytes_after_recovery": 4002476,
+        "uncommitted_bytes_truncated": 333426,
+        "recovered_manifest_lsn": 12,
+        "recovered_T": 12,
+        "retry_request_id": "12",
+        "retry_deduplicated": false,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      },
+      {
+        "point_id": 6,
+        "crash_point": "after_manifest_replace",
+        "committed_before_crash": true,
+        "wal_bytes_before_recovery": 4335902,
+        "wal_bytes_after_recovery": 4335902,
+        "uncommitted_bytes_truncated": 0,
+        "recovered_manifest_lsn": 13,
+        "recovered_T": 13,
+        "retry_request_id": "12",
+        "retry_deduplicated": true,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      },
+      {
+        "point_id": 7,
+        "crash_point": "before_memory_root_publish",
+        "committed_before_crash": true,
+        "wal_bytes_before_recovery": 4335902,
+        "wal_bytes_after_recovery": 4335902,
+        "uncommitted_bytes_truncated": 0,
+        "recovered_manifest_lsn": 13,
+        "recovered_T": 13,
+        "retry_request_id": "12",
+        "retry_deduplicated": true,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      },
+      {
+        "point_id": 8,
+        "crash_point": "after_memory_root_publish_before_reply",
+        "committed_before_crash": true,
+        "wal_bytes_before_recovery": 4335902,
+        "wal_bytes_after_recovery": 4335902,
+        "uncommitted_bytes_truncated": 0,
+        "recovered_manifest_lsn": 13,
+        "recovered_T": 13,
+        "retry_request_id": "12",
+        "retry_deduplicated": true,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      },
+      {
+        "point_id": 9,
+        "crash_point": "after_client_reply",
+        "committed_before_crash": true,
+        "wal_bytes_before_recovery": 4335902,
+        "wal_bytes_after_recovery": 4335902,
+        "uncommitted_bytes_truncated": 0,
+        "recovered_manifest_lsn": 13,
+        "recovered_T": 13,
+        "retry_request_id": "12",
+        "retry_deduplicated": true,
+        "returned_seq": 13,
+        "max_abs_diff_vs_once": 0.0,
+        "post_restart_durable_diff": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "r5_boundary_regressions": {
+    "passed": true,
+    "cases": {
+      "delete1": {
+        "passed": true,
+        "manifest_lsn_on_reopen": 12,
+        "recovered_T": 12,
+        "deleted_k": 1,
+        "delete_returned": true,
+        "max_abs_diff_vs_gt": 0.0,
+        "post_restart_diff": 0.0
+      },
+      "delete11": {
+        "passed": true,
+        "manifest_lsn_on_reopen": 12,
+        "recovered_T": 12,
+        "deleted_k": 11,
+        "delete_returned": true,
+        "max_abs_diff_vs_gt": 0.0,
+        "post_restart_diff": 0.0
+      },
+      "manifest": {
+        "passed": true,
+        "manifest_lsn_on_reopen": 12,
+        "recovered_T": 12,
+        "retry_seq": 13,
+        "max_abs_diff_vs_once": 0.0
+      },
+      "control": {
+        "passed": true,
+        "manifest_lsn_on_reopen": 13,
+        "recovered_T": 13,
+        "retry_seq": 13,
+        "max_abs_diff_vs_once": 0.0
+      }
+    }
+  },
+  "full_lifecycle_chain": {
+    "passed": true,
+    "final_T": 21,
+    "final_deleted": [
+      1,
+      7,
+      11
+    ],
+    "final_state_max_abs_diff": 0.0,
+    "final_c10_max_abs_diff": 0.0,
+    "final_c20_max_abs_diff": 0.0,
+    "cold_restart_3_max_abs_diff": 0.0,
+    "steps": [
+      {
+        "step": "write_1_to_20",
+        "generation": 1,
+        "T": 20,
+        "on_disk_ckpts": [
+          10,
+          20
+        ]
+      },
+      {
+        "step": "delete_7",
+        "generation": 1,
+        "deleted": [
+          7
+        ],
+        "diff_vs_gt": 0.0
+      },
+      {
+        "step": "cold_restart_1",
+        "generation": 1,
+        "T": 20,
+        "deleted": [
+          7
+        ],
+        "restored_ckpt_keys": [
+          10,
+          20
+        ],
+        "diff_vs_gt": 0.0
+      },
+      {
+        "step": "delete_11",
+        "generation": 1,
+        "deleted": [
+          7,
+          11
+        ],
+        "diff_vs_gt": 0.0
+      },
+      {
+        "step": "append_21",
+        "generation": 1,
+        "T": 21,
+        "diff_vs_gt": 0.0
+      },
+      {
+        "step": "compact_gen1_to_gen2",
+        "old_generation": 1,
+        "new_generation": 2,
+        "kept_records": 19,
+        "purged_records": 4,
+        "valid_checkpoints": [
+          10,
+          20
+        ]
+      },
+      {
+        "step": "cold_restart_2",
+        "generation": 2,
+        "T": 21,
+        "deleted": [
+          7,
+          11
+        ],
+        "restored_ckpt_keys": [
+          10,
+          20
+        ],
+        "c_start": 20,
+        "diff_vs_gt": 0.0
+      },
+      {
+        "step": "delete_1_post_compaction_restart",
+        "generation": 2,
+        "deleted": [
+          1,
+          7,
+          11
+        ],
+        "state_max_abs_diff": 0.0,
+        "c10_max_abs_diff": 0.0,
+        "c20_max_abs_diff": 0.0
+      },
+      {
+        "step": "cold_restart_3_final_verify",
+        "generation": 2,
+        "T": 21,
+        "deleted": [
+          1,
+          7,
+          11
+        ],
+        "state_max_abs_diff": 0.0,
+        "c10_max_abs_diff": 0.0,
+        "c20_max_abs_diff": 0.0
+      }
+    ]
+  },
+  "regression_guard_b01_to_b13": {
+    "passed": true,
+    "invariants": {
+      "B01_committed_whole_frame_loss": {
+        "passed": true
+      },
+      "B02_mdw9_header_payload_crc32": {
+        "passed": true,
+        "mutations_rejected": 8
+      },
+      "B03_corrupt_compaction_abort": {
+        "passed": true
+      },
+      "B04_B05_multitenant_isolation": {
+        "passed": true
+      },
+      "B06_reopen_lsn_continuity": {
+        "passed": true,
+        "committed_lsn": 5
+      },
+      "B07_old_C20_non_resurrection": {
+        "passed": true
+      },
+      "B08_stale_writer_fencing": {
+        "passed": true
+      },
+      "B09_compaction_crash_points": {
+        "passed": true,
+        "points_verified": 5
+      },
+      "B10_short_writes_and_io_failures": {
+        "passed": true
+      },
+      "B12_mdc9_identity_checks": {
+        "passed": true
+      },
+      "B13_high_watermark_no_id_reuse": {
+        "passed": true,
+        "next_seq": 21
+      }
+    }
+  }
+}

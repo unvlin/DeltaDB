@@ -1,0 +1,257 @@
+{
+  "provenance": {
+    "script_sha256": "5e0d1c4ee0509f6fb4e1b5a0ccac6bdebc4e9869d944d33c2565e23a9253fdf6",
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "pytorch_version": "2.4.0a0+07cecf4168.nv24.05",
+    "wall_clock_sec": 181.44
+  },
+  "spec": {
+    "name": "Qwen3-8B",
+    "n_layers": 36,
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "n_heads": 32,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "encoder_layers": 22,
+    "d_latent": 512,
+    "r_gen": 8,
+    "r_shared": 8,
+    "num_pre_head_layers": 4,
+    "lora_scaling": 2.0
+  },
+  "calibration": {
+    "t0_ms": 14.4875,
+    "t_state_64_ms": 15.2656,
+    "g_state_64_ms": 0.7781,
+    "g_mixed_curve": {
+      "0": 0.0,
+      "8": 0.6833,
+      "16": 0.7556,
+      "32": 1.3198,
+      "64": 2.6979
+    },
+    "c_promo_1_gpu_ms": 1.0209,
+    "c_switch_451_gpu_ms": 459.74,
+    "c_switch_451_wall_ms": 459.999
+  },
+  "p1_1_single_arena_memory_audit": {
+    "arena_bytes": 4294967296,
+    "arena_mib": 4096.0,
+    "all_views_alias_single_arena": true,
+    "state_only_slots": 11889,
+    "mixed_tier1a_slots": 451,
+    "mixed_tier1b_slots": 73,
+    "mixed_promo_scratch_slots": 8,
+    "state_only_resident_bytes": 4294803456,
+    "state_only_resident_mib": 4095.8438,
+    "mixed_resident_bytes": 4294803456,
+    "mixed_resident_mib": 4095.8438,
+    "baseline_gpu_allocated_mib": 27254.6104,
+    "promote_mem_before_mib": 27254.6104,
+    "promote_mem_after_mib": 27254.6104,
+    "promote_mem_peak_mib": 27256.8135,
+    "promote_mem_delta_bytes": 0,
+    "demote_mem_before_mib": 27254.6104,
+    "demote_mem_after_mib": 27254.6104,
+    "demote_mem_peak_mib": 27254.6104,
+    "demote_mem_delta_bytes": 0,
+    "switch_peak_mib": 27256.8135,
+    "switch_peak_overhead_mib": 2.2031,
+    "cuda_segment_allocs_during_promote": 0,
+    "cuda_segment_allocs_during_demote": 0,
+    "runtime_cache_allocs_during_promote": 0,
+    "runtime_cache_allocs_during_demote": 0,
+    "audit_promote_gpu_ms": 454.991,
+    "audit_promote_wall_ms": 455.167,
+    "audit_demote_gpu_ms": 4.879,
+    "audit_demote_wall_ms": 5.117,
+    "all_assertions_passed": true
+  },
+  "p1_2_post_demotion_version_consistency": {
+    "n_updated_tenants_checked": 50,
+    "n_non_updated_tenants_checked": 50,
+    "n_non_updated_eager_resync": 25,
+    "n_non_updated_lazy_miss_fetch": 25,
+    "promote_migration_gpu_ms": 458.164,
+    "promote_migration_wall_ms": 458.552,
+    "demote_migration_gpu_ms": 4.886,
+    "demote_migration_wall_ms": 5.111,
+    "n_states_resynced_on_demote": 524,
+    "post_demotion_version_errors": 0,
+    "post_demotion_stale_reads": 0,
+    "post_demotion_max_abs_diff": 0.0,
+    "all_assertions_passed": true
+  },
+  "online_switching_traces": {
+    "shift_every_250": {
+      "trace_name": "shift_every_250",
+      "n_batches": 1000,
+      "seed": 2026,
+      "StateOnly": {
+        "total_gpu_ms": 15225.12,
+        "total_wall_ms": 15310.73,
+        "outer_wall_ms": 15339.63,
+        "avg_gpu_ms": 15.2251,
+        "avg_wall_ms": 15.3107
+      },
+      "V4-Online-Switch": {
+        "total_gpu_ms": 15226.61,
+        "total_wall_ms": 15336.5,
+        "outer_wall_ms": 15362.56,
+        "avg_gpu_ms": 15.2266,
+        "avg_wall_ms": 15.3365,
+        "avg_ctrl_cpu_ms": 0.0325,
+        "steps_in_state_only": 1000,
+        "steps_in_mixed": 0,
+        "num_switches": 0,
+        "final_mode": "StateOnly",
+        "promote_events": [],
+        "demote_events": [],
+        "mode_transitions": []
+      },
+      "delta_outer_wall_ms_vs_state_only": -22.93
+    },
+    "stable_2500": {
+      "trace_name": "stable_2500",
+      "n_batches": 2500,
+      "seed": 2026,
+      "StateOnly": {
+        "total_gpu_ms": 38074.18,
+        "total_wall_ms": 38284.62,
+        "outer_wall_ms": 38355.42,
+        "avg_gpu_ms": 15.2297,
+        "avg_wall_ms": 15.3138
+      },
+      "V4-Online-Switch": {
+        "total_gpu_ms": 37894.88,
+        "total_wall_ms": 38251.64,
+        "outer_wall_ms": 38335.27,
+        "avg_gpu_ms": 15.158,
+        "avg_wall_ms": 15.3007,
+        "avg_ctrl_cpu_ms": 0.0372,
+        "steps_in_state_only": 350,
+        "steps_in_mixed": 2150,
+        "num_switches": 1,
+        "final_mode": "Mixed",
+        "promote_events": [
+          {
+            "step": 350,
+            "promote_migration_gpu_ms": 473.171,
+            "promote_migration_wall_ms": 473.872,
+            "mem_delta_bytes": 0,
+            "cuda_segment_allocs": 0
+          }
+        ],
+        "demote_events": [],
+        "mode_transitions": [
+          {
+            "step": 350,
+            "from_mode": "StateOnly",
+            "to_mode": "Mixed",
+            "reason": "stable_regime_confirmed",
+            "stable_streak": 350,
+            "p_hit_hat": 0.9809,
+            "delta_hat_ms": 0.2942,
+            "u_obs_hat": 0.0,
+            "h_star_hat": 1562.8,
+            "h_obs_hat": null
+          }
+        ]
+      },
+      "promote_migration_gpu_ms": 473.171,
+      "promote_migration_wall_ms": 473.872,
+      "gain_vs_state_only_gpu_ms": 179.3,
+      "gain_vs_state_only_outer_wall_ms": 20.15
+    },
+    "spike_400_600": {
+      "trace_name": "spike_400_600",
+      "n_batches": 600,
+      "seed": 2026,
+      "update_seed": 4028,
+      "promote_migration_gpu_ms": 454.956,
+      "promote_migration_wall_ms": 455.612,
+      "demote_migration_gpu_ms": 4.963,
+      "demote_migration_wall_ms": 5.146,
+      "n_states_resynced_on_demote": 524,
+      "V4-Online-Switch": {
+        "total_gpu_ms": 9590.76,
+        "total_wall_ms": 9669.94,
+        "outer_wall_ms": 9691.68,
+        "avg_gpu_ms": 15.9846,
+        "avg_wall_ms": 16.1166,
+        "avg_ctrl_cpu_ms": 0.0334,
+        "steps_in_state_only": 500,
+        "steps_in_mixed": 100,
+        "num_switches": 2,
+        "final_mode": "StateOnly",
+        "promote_events": [
+          {
+            "step": 350,
+            "promote_migration_gpu_ms": 454.956,
+            "promote_migration_wall_ms": 455.612,
+            "mem_delta_bytes": 0,
+            "cuda_segment_allocs": 0
+          }
+        ],
+        "demote_events": [
+          {
+            "step": 450,
+            "demote_migration_gpu_ms": 4.963,
+            "demote_migration_wall_ms": 5.146,
+            "n_states_resynced": 524,
+            "mem_delta_bytes": 0,
+            "cuda_segment_allocs": 0
+          }
+        ],
+        "mode_transitions": [
+          {
+            "step": 350,
+            "from_mode": "StateOnly",
+            "to_mode": "Mixed",
+            "reason": "stable_regime_confirmed",
+            "stable_streak": 350,
+            "p_hit_hat": 0.9809,
+            "delta_hat_ms": 0.2942,
+            "u_obs_hat": 0.0,
+            "h_star_hat": 1562.8,
+            "h_obs_hat": null
+          },
+          {
+            "step": 450,
+            "from_mode": "Mixed",
+            "to_mode": "StateOnly",
+            "reason": "update_rate_spike",
+            "p_hit_hat": 0.9831,
+            "delta_hat_ms": 0.3247,
+            "u_obs_hat": 0.32,
+            "u_max_hat": 0.3181,
+            "h_obs_hat": null,
+            "h_star_hat": null
+          }
+        ],
+        "spike_window": {
+          "spike_steps_in_mixed_before_demote": 50,
+          "spike_steps_in_state_only_after_demote": 150,
+          "spike_gpu_ms": 3057.21,
+          "spike_wall_ms": 3078.96,
+          "spike_outer_wall_ms": 3084.75
+        }
+      },
+      "spike_window_400_600": {
+        "v4_online_gpu_ms": 3057.21,
+        "v4_online_wall_ms": 3078.96,
+        "v4_online_outer_wall_ms": 3084.75,
+        "always_mixed_gpu_ms": 3087.13,
+        "always_mixed_wall_ms": 3106.11,
+        "always_mixed_outer_wall_ms": 3111.43,
+        "always_state_only_gpu_ms": 3046.68,
+        "always_state_only_wall_ms": 3058.16,
+        "always_state_only_outer_wall_ms": 3062.25,
+        "actual_online_avoided_loss_gpu_ms": 29.92,
+        "actual_online_avoided_loss_outer_wall_ms": 26.68,
+        "fixed_mode_ceiling_outer_wall_ms": 49.18
+      }
+    }
+  }
+}

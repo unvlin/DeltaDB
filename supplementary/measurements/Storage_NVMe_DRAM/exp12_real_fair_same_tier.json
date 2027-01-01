@@ -1,0 +1,1639 @@
+{
+  "experiment": "exp12_real_fair_same_tier",
+  "closes_items": [
+    "P0-09",
+    "P0-10",
+    "P0-11",
+    "P1-03",
+    "P1-07"
+  ],
+  "hardware": {
+    "gpu_name": "NVIDIA H100 80GB HBM3",
+    "gpu_memory_gib": 79.33,
+    "torch_version": "2.6.0+cu124",
+    "cuda_version": "12.4"
+  },
+  "storage_engine": {
+    "wal_format": "MDW9",
+    "ckpt_format": "MDC9",
+    "commit_protocol": "Manifest-as-Commit-Point (Protocol A)",
+    "compression_codec": "zlib (1.4)"
+  },
+  "weights_verification": {
+    "offline_mode": true,
+    "base_model_path": "<local-path>/qwen3-8b",
+    "base_model_index_sha256": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "base_model_params": 8190735360,
+    "ctx_encoder_path": "<local-path>/modernbert",
+    "ctx_encoder_sha256": "340ac08b74eef0d7bdec2d7981a6a3d4249bf0e6aab60634b72ad02c2b8023a9",
+    "ctx_encoder_params": 149014272,
+    "compiler_path": "<local-path>/pytorch_model.bin",
+    "compiler_sha256": "1249492e6b606c317d2d60a3a167a38f772433cbc914b21aef8e070036cc68b3",
+    "perceiver_params": 48269312,
+    "hyperlora_head_params": 609075776,
+    "writer_path": "<local-path>/writer.safetensors",
+    "writer_sha256": "e08757a2902c9e5ddc94508fe141eb5ae07a3a5bd5b6c273e98fa0c12e45b613",
+    "writer_params": 889956,
+    "writer_meta": {
+      "benchmark": "shared_multitask",
+      "seed": 42,
+      "stage": "adapt",
+      "gated": true
+    },
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "strict_load_verified": true,
+    "model_load_seconds": 14.47
+  },
+  "part_a_representation_layout": {
+    "model_architecture": {
+      "base_model": "Qwen/Qwen3-8B",
+      "reader_layers": 36,
+      "encoder_layers": 22,
+      "target_module": "down_proj",
+      "d_in": 12288,
+      "d_out": 4096,
+      "rank_private": 8,
+      "rank_shared": 8,
+      "rank_combined": 16,
+      "actual_shapes": {
+        "compact_state_packed": [
+          1,
+          22,
+          1,
+          8,
+          512
+        ],
+        "lora_private_A": [
+          1,
+          36,
+          8,
+          12288
+        ],
+        "lora_private_B": [
+          1,
+          36,
+          8,
+          4096
+        ],
+        "lora_shared_A": [
+          36,
+          8,
+          12288
+        ],
+        "lora_shared_B": [
+          36,
+          8,
+          4096
+        ],
+        "lora_combined_A": [
+          1,
+          36,
+          16,
+          12288
+        ],
+        "lora_combined_B": [
+          1,
+          36,
+          16,
+          4096
+        ]
+      },
+      "hyperlora_head_native_dtype": "torch.float32",
+      "base_model_execution_dtype": "torch.bfloat16"
+    },
+    "exact_sizes": {
+      "compact_state_fp32": {
+        "dtype": "float32",
+        "bytes": 360448,
+        "kib": 352.0,
+        "mib": 0.34375,
+        "compression_vs_bf16_private": 26.18,
+        "compression_vs_bf16_full": 52.36,
+        "compression_vs_fp32_full": 104.73
+      },
+      "lora_bf16_serving_precision": {
+        "dtype": "bfloat16",
+        "bytes_per_param": 2,
+        "private_bytes": 9437184,
+        "private_mib": 9.0,
+        "shared_bytes": 9437184,
+        "shared_mib": 9.0,
+        "combined_full_bytes": 18874368,
+        "combined_full_mib": 18.0,
+        "bf16_recombine_exact_match": true
+      },
+      "lora_fp32_native_head_output": {
+        "dtype": "float32",
+        "bytes_per_param": 4,
+        "private_bytes": 18874368,
+        "private_mib": 18.0,
+        "shared_bytes": 18874368,
+        "shared_mib": 18.0,
+        "combined_full_bytes": 37748736,
+        "combined_full_mib": 36.0
+      }
+    },
+    "exp7_vs_exp10_reconciliation": "Exp 7 evaluated BF16 serving-precision LoRA tensors (2 B/param, matching Qwen3-8B's BF16 execution precision): 9.0 MiB private (r=8) + 9.0 MiB shared (r=8) = 18.0 MiB combined full (r=16). Exp 10 serialized the raw native output of MemDelta's FP32 HyperLoRA head (compiler.head parameters in pytorch_model.bin are stored in FP32, 4 B/param) without downcasting to BF16 before disk write: 18.0 MiB private + 18.0 MiB shared = 36.0 MiB combined full. Part B below benchmarks BOTH BF16 (9 MiB Dedup-Private and 18 MiB Full) across Host DRAM and Cold Local NVMe AND the 36 MiB FP32 NVMe anchor for direct linkage to Exp 10."
+  },
+  "part_b_same_tier_fair_comparison": {
+    "prompt_tokens": 39,
+    "decode_tokens": 32,
+    "execution_precision": "bfloat16 (except nvme_full_lora_36mib_fp32 Exp10 linkage anchor)",
+    "nvme_cold_io_modes_used": [
+      "O_DIRECT"
+    ],
+    "cells": {
+      "base_qwen3_8b": {
+        "cell_key": "base_qwen3_8b",
+        "label": "Base-Qwen3-8B (No Adapter)",
+        "tier": "None",
+        "representation": "Base",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 0,
+        "physical_storage_mib": 0.0,
+        "h2d_transfer_bytes": 0,
+        "h2d_transfer_mib": 0.0,
+        "prep_ms": {
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "h2d_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "decode_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "attach_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 26.554,
+          "p50": 26.417,
+          "p95": 26.983,
+          "min": 26.285,
+          "max": 27.049
+        },
+        "ttft_ms": {
+          "mean": 26.554,
+          "p50": 26.417,
+          "p95": 26.983,
+          "min": 26.285,
+          "max": 27.049
+        },
+        "tpot_ms": {
+          "mean": 25.428,
+          "p50": 25.412,
+          "p95": 25.487,
+          "min": 25.376,
+          "max": 25.495
+        },
+        "e2e_32tok_ms": {
+          "mean": 814.816,
+          "p50": 814.496,
+          "p95": 816.987,
+          "min": 812.956,
+          "max": 817.38
+        },
+        "token_ids": [
+          28715,
+          389,
+          1128,
+          358,
+          1414,
+          911,
+          697,
+          19322,
+          1959,
+          498,
+          4669,
+          264,
+          6514,
+          315,
+          6993,
+          323,
+          15662,
+          26403,
+          11,
+          2948,
+          1661,
+          3607,
+          11,
+          323,
+          525,
+          264,
+          15754,
+          879,
+          2750,
+          15024,
+          323,
+          48041
+        ],
+        "response": "Based on what I know about your preferences — you enjoy a mix of nature and urban exploration, love good food, and are a developer who values efficiency and customization"
+      },
+      "tier1a_hbm_hit": {
+        "cell_key": "tier1a_hbm_hit",
+        "label": "Tier-1A HBM Hit (18 MiB BF16)",
+        "tier": "HBM",
+        "representation": "Full LoRA BF16",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 18874368,
+        "physical_storage_mib": 18.0,
+        "h2d_transfer_bytes": 0,
+        "h2d_transfer_mib": 0.0,
+        "prep_ms": {
+          "mean": 0.87,
+          "p50": 0.863,
+          "p95": 0.957,
+          "min": 0.814,
+          "max": 0.977
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "h2d_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "decode_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "attach_ms": {
+            "mean": 0.84,
+            "p50": 0.83,
+            "p95": 0.921,
+            "min": 0.788,
+            "max": 0.939
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 34.214,
+          "p50": 34.321,
+          "p95": 35.629,
+          "min": 33.027,
+          "max": 35.844
+        },
+        "ttft_ms": {
+          "mean": 35.084,
+          "p50": 35.184,
+          "p95": 36.475,
+          "min": 33.846,
+          "max": 36.658
+        },
+        "tpot_ms": {
+          "mean": 32.87,
+          "p50": 32.725,
+          "p95": 33.749,
+          "min": 32.27,
+          "max": 34.003
+        },
+        "e2e_32tok_ms": {
+          "mean": 1054.044,
+          "p50": 1049.964,
+          "p95": 1082.097,
+          "min": 1034.344,
+          "max": 1089.837
+        },
+        "token_ids": [
+          28715,
+          389,
+          697,
+          19322,
+          323,
+          11772,
+          11,
+          1588,
+          594,
+          264,
+          40791,
+          9001,
+          8411,
+          11,
+          15145,
+          2999,
+          11,
+          323,
+          15754,
+          5392,
+          6505,
+          429,
+          5285,
+          82,
+          448,
+          697,
+          1707,
+          323,
+          3880,
+          1447,
+          44364,
+          14374
+        ],
+        "response": "Based on your preferences and interests, here's a tailored weekend trip, meal option, and developer tool setup that aligns with your style and needs:\n\n---\n\n###"
+      },
+      "dram_state_decode_352kib": {
+        "cell_key": "dram_state_decode_352kib",
+        "label": "DRAM + State-Decode (352 KiB)",
+        "tier": "Host DRAM",
+        "representation": "Compact State (352 KiB)",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 360448,
+        "physical_storage_mib": 0.34375,
+        "h2d_transfer_bytes": 360448,
+        "h2d_transfer_mib": 0.34375,
+        "prep_ms": {
+          "mean": 3.513,
+          "p50": 3.521,
+          "p95": 3.604,
+          "min": 3.418,
+          "max": 3.614
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "h2d_ms": {
+            "mean": 0.258,
+            "p50": 0.263,
+            "p95": 0.273,
+            "min": 0.24,
+            "max": 0.274
+          },
+          "decode_ms": {
+            "mean": 2.5,
+            "p50": 2.485,
+            "p95": 2.568,
+            "min": 2.448,
+            "max": 2.574
+          },
+          "attach_ms": {
+            "mean": 0.693,
+            "p50": 0.702,
+            "p95": 0.715,
+            "min": 0.66,
+            "max": 0.716
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 34.545,
+          "p50": 33.584,
+          "p95": 37.483,
+          "min": 33.215,
+          "max": 38.347
+        },
+        "ttft_ms": {
+          "mean": 38.058,
+          "p50": 37.148,
+          "p95": 41.023,
+          "min": 36.664,
+          "max": 41.868
+        },
+        "tpot_ms": {
+          "mean": 33.011,
+          "p50": 32.657,
+          "p95": 34.242,
+          "min": 32.198,
+          "max": 34.496
+        },
+        "e2e_32tok_ms": {
+          "mean": 1061.386,
+          "p50": 1049.034,
+          "p95": 1099.99,
+          "min": 1035.102,
+          "max": 1107.01
+        },
+        "token_ids": [
+          28715,
+          389,
+          697,
+          19322,
+          323,
+          11772,
+          11,
+          1588,
+          594,
+          264,
+          40791,
+          9001,
+          8411,
+          11,
+          15145,
+          2999,
+          11,
+          323,
+          15754,
+          5392,
+          6505,
+          429,
+          5285,
+          82,
+          448,
+          697,
+          1707,
+          323,
+          3880,
+          1447,
+          44364,
+          14374
+        ],
+        "response": "Based on your preferences and interests, here's a tailored weekend trip, meal option, and developer tool setup that aligns with your style and needs:\n\n---\n\n###"
+      },
+      "dram_dedup_private_9mib_bf16": {
+        "cell_key": "dram_dedup_private_9mib_bf16",
+        "label": "DRAM + Dedup-Private LoRA (9 MiB BF16)",
+        "tier": "Host DRAM",
+        "representation": "Dedup-Private LoRA (9 MiB BF16)",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 9437184,
+        "physical_storage_mib": 9.0,
+        "h2d_transfer_bytes": 9437184,
+        "h2d_transfer_mib": 9.0,
+        "prep_ms": {
+          "mean": 2.567,
+          "p50": 2.506,
+          "p95": 2.762,
+          "min": 2.346,
+          "max": 2.766
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "h2d_ms": {
+            "mean": 1.299,
+            "p50": 1.174,
+            "p95": 1.51,
+            "min": 1.151,
+            "max": 1.514
+          },
+          "decode_ms": {
+            "mean": 0.428,
+            "p50": 0.418,
+            "p95": 0.458,
+            "min": 0.396,
+            "max": 0.46
+          },
+          "attach_ms": {
+            "mean": 0.805,
+            "p50": 0.801,
+            "p95": 0.845,
+            "min": 0.769,
+            "max": 0.857
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 34.324,
+          "p50": 33.436,
+          "p95": 37.028,
+          "min": 33.027,
+          "max": 37.767
+        },
+        "ttft_ms": {
+          "mean": 36.891,
+          "p50": 36.202,
+          "p95": 39.582,
+          "min": 35.373,
+          "max": 40.273
+        },
+        "tpot_ms": {
+          "mean": 33.34,
+          "p50": 33.551,
+          "p95": 33.767,
+          "min": 32.539,
+          "max": 33.776
+        },
+        "e2e_32tok_ms": {
+          "mean": 1070.424,
+          "p50": 1075.883,
+          "p95": 1082.465,
+          "min": 1044.915,
+          "max": 1082.471
+        },
+        "token_ids": [
+          28715,
+          389,
+          697,
+          19322,
+          323,
+          11772,
+          11,
+          1588,
+          594,
+          264,
+          40791,
+          9001,
+          8411,
+          11,
+          15145,
+          2999,
+          11,
+          323,
+          15754,
+          5392,
+          6505,
+          429,
+          5285,
+          82,
+          448,
+          697,
+          1707,
+          323,
+          3880,
+          1447,
+          44364,
+          14374
+        ],
+        "response": "Based on your preferences and interests, here's a tailored weekend trip, meal option, and developer tool setup that aligns with your style and needs:\n\n---\n\n###"
+      },
+      "dram_full_lora_18mib_bf16": {
+        "cell_key": "dram_full_lora_18mib_bf16",
+        "label": "DRAM + Full LoRA (18 MiB BF16)",
+        "tier": "Host DRAM",
+        "representation": "Full LoRA (18 MiB BF16)",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 18874368,
+        "physical_storage_mib": 18.0,
+        "h2d_transfer_bytes": 18874368,
+        "h2d_transfer_mib": 18.0,
+        "prep_ms": {
+          "mean": 3.226,
+          "p50": 3.124,
+          "p95": 3.613,
+          "min": 3.017,
+          "max": 3.727
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "h2d_ms": {
+            "mean": 2.303,
+            "p50": 2.185,
+            "p95": 2.7,
+            "min": 2.154,
+            "max": 2.829
+          },
+          "decode_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "attach_ms": {
+            "mean": 0.885,
+            "p50": 0.904,
+            "p95": 0.923,
+            "min": 0.816,
+            "max": 0.924
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 34.325,
+          "p50": 33.833,
+          "p95": 35.857,
+          "min": 33.174,
+          "max": 36.146
+        },
+        "ttft_ms": {
+          "mean": 37.551,
+          "p50": 36.941,
+          "p95": 39.463,
+          "min": 36.191,
+          "max": 39.873
+        },
+        "tpot_ms": {
+          "mean": 32.675,
+          "p50": 32.639,
+          "p95": 32.961,
+          "min": 32.436,
+          "max": 32.993
+        },
+        "e2e_32tok_ms": {
+          "mean": 1050.482,
+          "p50": 1049.632,
+          "p95": 1059.31,
+          "min": 1042.436,
+          "max": 1059.715
+        },
+        "token_ids": [
+          28715,
+          389,
+          697,
+          19322,
+          323,
+          11772,
+          11,
+          1588,
+          594,
+          264,
+          40791,
+          9001,
+          8411,
+          11,
+          15145,
+          2999,
+          11,
+          323,
+          15754,
+          5392,
+          6505,
+          429,
+          5285,
+          82,
+          448,
+          697,
+          1707,
+          323,
+          3880,
+          1447,
+          44364,
+          14374
+        ],
+        "response": "Based on your preferences and interests, here's a tailored weekend trip, meal option, and developer tool setup that aligns with your style and needs:\n\n---\n\n###"
+      },
+      "nvme_state_decode_352kib": {
+        "cell_key": "nvme_state_decode_352kib",
+        "label": "NVMe + State-Decode (352 KiB)",
+        "tier": "Cold Local NVMe",
+        "representation": "Compact State (352 KiB)",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 360448,
+        "physical_storage_mib": 0.34375,
+        "h2d_transfer_bytes": 360448,
+        "h2d_transfer_mib": 0.34375,
+        "prep_ms": {
+          "mean": 4.146,
+          "p50": 4.176,
+          "p95": 4.212,
+          "min": 4.071,
+          "max": 4.219
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 0.68,
+            "p50": 0.685,
+            "p95": 0.717,
+            "min": 0.645,
+            "max": 0.723
+          },
+          "h2d_ms": {
+            "mean": 0.254,
+            "p50": 0.257,
+            "p95": 0.263,
+            "min": 0.244,
+            "max": 0.264
+          },
+          "decode_ms": {
+            "mean": 2.481,
+            "p50": 2.471,
+            "p95": 2.531,
+            "min": 2.447,
+            "max": 2.542
+          },
+          "attach_ms": {
+            "mean": 0.665,
+            "p50": 0.66,
+            "p95": 0.678,
+            "min": 0.657,
+            "max": 0.68
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 35.445,
+          "p50": 33.72,
+          "p95": 39.376,
+          "min": 33.252,
+          "max": 40.053
+        },
+        "ttft_ms": {
+          "mean": 39.591,
+          "p50": 37.939,
+          "p95": 43.467,
+          "min": 37.33,
+          "max": 44.124
+        },
+        "tpot_ms": {
+          "mean": 32.597,
+          "p50": 32.489,
+          "p95": 33.147,
+          "min": 32.108,
+          "max": 33.176
+        },
+        "e2e_32tok_ms": {
+          "mean": 1050.087,
+          "p50": 1044.481,
+          "p95": 1070.448,
+          "min": 1033.075,
+          "max": 1072.591
+        },
+        "token_ids": [
+          28715,
+          389,
+          697,
+          19322,
+          323,
+          11772,
+          11,
+          1588,
+          594,
+          264,
+          40791,
+          9001,
+          8411,
+          11,
+          15145,
+          2999,
+          11,
+          323,
+          15754,
+          5392,
+          6505,
+          429,
+          5285,
+          82,
+          448,
+          697,
+          1707,
+          323,
+          3880,
+          1447,
+          44364,
+          14374
+        ],
+        "response": "Based on your preferences and interests, here's a tailored weekend trip, meal option, and developer tool setup that aligns with your style and needs:\n\n---\n\n###"
+      },
+      "nvme_dedup_private_9mib_bf16": {
+        "cell_key": "nvme_dedup_private_9mib_bf16",
+        "label": "NVMe + Dedup-Private LoRA (9 MiB BF16)",
+        "tier": "Cold Local NVMe",
+        "representation": "Dedup-Private LoRA (9 MiB BF16)",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 9437184,
+        "physical_storage_mib": 9.0,
+        "h2d_transfer_bytes": 9437184,
+        "h2d_transfer_mib": 9.0,
+        "prep_ms": {
+          "mean": 9.81,
+          "p50": 9.792,
+          "p95": 9.997,
+          "min": 9.532,
+          "max": 10.014
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 7.265,
+            "p50": 7.301,
+            "p95": 7.38,
+            "min": 7.085,
+            "max": 7.387
+          },
+          "h2d_ms": {
+            "mean": 1.211,
+            "p50": 1.207,
+            "p95": 1.235,
+            "min": 1.191,
+            "max": 1.237
+          },
+          "decode_ms": {
+            "mean": 0.45,
+            "p50": 0.441,
+            "p95": 0.504,
+            "min": 0.415,
+            "max": 0.517
+          },
+          "attach_ms": {
+            "mean": 0.844,
+            "p50": 0.855,
+            "p95": 0.905,
+            "min": 0.79,
+            "max": 0.916
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 34.529,
+          "p50": 34.097,
+          "p95": 36.498,
+          "min": 33.379,
+          "max": 36.927
+        },
+        "ttft_ms": {
+          "mean": 44.339,
+          "p50": 43.878,
+          "p95": 46.495,
+          "min": 42.992,
+          "max": 46.941
+        },
+        "tpot_ms": {
+          "mean": 32.666,
+          "p50": 32.413,
+          "p95": 33.18,
+          "min": 32.341,
+          "max": 33.236
+        },
+        "e2e_32tok_ms": {
+          "mean": 1056.991,
+          "p50": 1049.505,
+          "p95": 1073.07,
+          "min": 1045.574,
+          "max": 1074.19
+        },
+        "token_ids": [
+          28715,
+          389,
+          697,
+          19322,
+          323,
+          11772,
+          11,
+          1588,
+          594,
+          264,
+          40791,
+          9001,
+          8411,
+          11,
+          15145,
+          2999,
+          11,
+          323,
+          15754,
+          5392,
+          6505,
+          429,
+          5285,
+          82,
+          448,
+          697,
+          1707,
+          323,
+          3880,
+          1447,
+          44364,
+          14374
+        ],
+        "response": "Based on your preferences and interests, here's a tailored weekend trip, meal option, and developer tool setup that aligns with your style and needs:\n\n---\n\n###"
+      },
+      "nvme_full_lora_18mib_bf16": {
+        "cell_key": "nvme_full_lora_18mib_bf16",
+        "label": "NVMe + Full LoRA (18 MiB BF16)",
+        "tier": "Cold Local NVMe",
+        "representation": "Full LoRA (18 MiB BF16)",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 18874368,
+        "physical_storage_mib": 18.0,
+        "h2d_transfer_bytes": 18874368,
+        "h2d_transfer_mib": 18.0,
+        "prep_ms": {
+          "mean": 16.972,
+          "p50": 16.778,
+          "p95": 17.727,
+          "min": 16.577,
+          "max": 17.936
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 13.826,
+            "p50": 13.714,
+            "p95": 14.53,
+            "min": 13.44,
+            "max": 14.733
+          },
+          "h2d_ms": {
+            "mean": 2.198,
+            "p50": 2.205,
+            "p95": 2.208,
+            "min": 2.171,
+            "max": 2.209
+          },
+          "decode_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "attach_ms": {
+            "mean": 0.902,
+            "p50": 0.905,
+            "p95": 0.949,
+            "min": 0.845,
+            "max": 0.956
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 34.602,
+          "p50": 34.317,
+          "p95": 36.259,
+          "min": 33.525,
+          "max": 36.658
+        },
+        "ttft_ms": {
+          "mean": 51.574,
+          "p50": 50.995,
+          "p95": 53.923,
+          "min": 50.303,
+          "max": 54.594
+        },
+        "tpot_ms": {
+          "mean": 32.992,
+          "p50": 32.762,
+          "p95": 33.473,
+          "min": 32.693,
+          "max": 33.525
+        },
+        "e2e_32tok_ms": {
+          "mean": 1074.322,
+          "p50": 1066.865,
+          "p95": 1089.36,
+          "min": 1063.794,
+          "max": 1090.259
+        },
+        "token_ids": [
+          28715,
+          389,
+          697,
+          19322,
+          323,
+          11772,
+          11,
+          1588,
+          594,
+          264,
+          40791,
+          9001,
+          8411,
+          11,
+          15145,
+          2999,
+          11,
+          323,
+          15754,
+          5392,
+          6505,
+          429,
+          5285,
+          82,
+          448,
+          697,
+          1707,
+          323,
+          3880,
+          1447,
+          44364,
+          14374
+        ],
+        "response": "Based on your preferences and interests, here's a tailored weekend trip, meal option, and developer tool setup that aligns with your style and needs:\n\n---\n\n###"
+      },
+      "nvme_full_lora_36mib_fp32": {
+        "cell_key": "nvme_full_lora_36mib_fp32",
+        "label": "NVMe + Full LoRA (36 MiB FP32, Exp10)",
+        "tier": "Cold Local NVMe",
+        "representation": "Full LoRA (36 MiB FP32)",
+        "iters": 5,
+        "warmup": 2,
+        "physical_storage_bytes": 37748736,
+        "physical_storage_mib": 36.0,
+        "h2d_transfer_bytes": 37748736,
+        "h2d_transfer_mib": 36.0,
+        "prep_ms": {
+          "mean": 44.545,
+          "p50": 44.419,
+          "p95": 45.187,
+          "min": 43.926,
+          "max": 45.267
+        },
+        "prep_breakdown_ms": {
+          "disk_ms": {
+            "mean": 39.147,
+            "p50": 39.079,
+            "p95": 39.69,
+            "min": 38.561,
+            "max": 39.755
+          },
+          "h2d_ms": {
+            "mean": 4.357,
+            "p50": 4.352,
+            "p95": 4.398,
+            "min": 4.327,
+            "max": 4.408
+          },
+          "decode_ms": {
+            "mean": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "attach_ms": {
+            "mean": 0.989,
+            "p50": 0.974,
+            "p95": 1.044,
+            "min": 0.939,
+            "max": 1.047
+          }
+        },
+        "llm_prefill_ms": {
+          "mean": 37.792,
+          "p50": 36.229,
+          "p95": 40.654,
+          "min": 35.555,
+          "max": 40.755
+        },
+        "ttft_ms": {
+          "mean": 82.337,
+          "p50": 81.439,
+          "p95": 84.643,
+          "min": 79.974,
+          "max": 84.681
+        },
+        "tpot_ms": {
+          "mean": 34.177,
+          "p50": 33.744,
+          "p95": 35.786,
+          "min": 33.194,
+          "max": 36.208
+        },
+        "e2e_32tok_ms": {
+          "mean": 1141.824,
+          "p50": 1130.757,
+          "p95": 1190.535,
+          "min": 1108.984,
+          "max": 1203.549
+        },
+        "token_ids": [
+          28715,
+          389,
+          697,
+          19322,
+          323,
+          11772,
+          11,
+          1588,
+          594,
+          264,
+          40791,
+          9001,
+          8411,
+          11,
+          15145,
+          2999,
+          11,
+          323,
+          15754,
+          5392,
+          6505,
+          429,
+          5285,
+          82,
+          448,
+          697,
+          2948,
+          369,
+          6993,
+          11,
+          17377,
+          2142
+        ],
+        "response": "Based on your preferences and interests, here's a tailored weekend trip, meal option, and developer tool setup that aligns with your love for nature, minimalism"
+      }
+    },
+    "all_32_step_logits_equivalence": {
+      "reference_mode": "tier1a_hbm_hit",
+      "all_6_bf16_cells_exact_zero_diff_all_32_steps": true,
+      "comparisons": {
+        "tier1a_vs_dram_state_decode_352kib": {
+          "num_steps_verified": 32,
+          "vocab_size": 151936,
+          "max_logit_diff_all_32_steps": 0.0,
+          "mean_step_max_logit_diff": 0.0,
+          "per_step_max_logit_diffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "all_32_tokens_identical": true
+        },
+        "tier1a_vs_dram_dedup_private_9mib_bf16": {
+          "num_steps_verified": 32,
+          "vocab_size": 151936,
+          "max_logit_diff_all_32_steps": 0.0,
+          "mean_step_max_logit_diff": 0.0,
+          "per_step_max_logit_diffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "all_32_tokens_identical": true
+        },
+        "tier1a_vs_dram_full_lora_18mib_bf16": {
+          "num_steps_verified": 32,
+          "vocab_size": 151936,
+          "max_logit_diff_all_32_steps": 0.0,
+          "mean_step_max_logit_diff": 0.0,
+          "per_step_max_logit_diffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "all_32_tokens_identical": true
+        },
+        "tier1a_vs_nvme_state_decode_352kib": {
+          "num_steps_verified": 32,
+          "vocab_size": 151936,
+          "max_logit_diff_all_32_steps": 0.0,
+          "mean_step_max_logit_diff": 0.0,
+          "per_step_max_logit_diffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "all_32_tokens_identical": true
+        },
+        "tier1a_vs_nvme_dedup_private_9mib_bf16": {
+          "num_steps_verified": 32,
+          "vocab_size": 151936,
+          "max_logit_diff_all_32_steps": 0.0,
+          "mean_step_max_logit_diff": 0.0,
+          "per_step_max_logit_diffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "all_32_tokens_identical": true
+        },
+        "tier1a_vs_nvme_full_lora_18mib_bf16": {
+          "num_steps_verified": 32,
+          "vocab_size": 151936,
+          "max_logit_diff_all_32_steps": 0.0,
+          "mean_step_max_logit_diff": 0.0,
+          "per_step_max_logit_diffs": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "all_32_tokens_identical": true
+        },
+        "tier1a_vs_nvme_full_lora_36mib_fp32": {
+          "num_steps_verified": 32,
+          "vocab_size": 151936,
+          "max_logit_diff_all_32_steps": 24.75,
+          "mean_step_max_logit_diff": 2.89599609,
+          "per_step_max_logit_diffs": [
+            0.13671875,
+            0.1875,
+            0.140625,
+            0.125,
+            0.15625,
+            0.15625,
+            0.25,
+            0.1328125,
+            0.13671875,
+            0.125,
+            0.125,
+            0.15625,
+            0.125,
+            0.125,
+            0.125,
+            0.125,
+            0.1875,
+            0.15625,
+            0.1875,
+            0.25,
+            0.15625,
+            0.125,
+            0.125,
+            0.171875,
+            0.125,
+            0.15625,
+            0.15625,
+            11.4375,
+            14.953125,
+            13.7734375,
+            23.6328125,
+            24.75
+          ],
+          "all_32_tokens_identical": false
+        }
+      }
+    }
+  },
+  "part_c_fresh_subprocess_cold_restart_mdc9": {
+    "scenario": {
+      "tenant_id": 1001,
+      "parent_pid": 752113,
+      "total_sessions_written": 12,
+      "checkpoint_interval_K": 10,
+      "deleted_session_id": 3,
+      "live_sessions_expected": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "initial_ckpt_0010_bytes": 337335,
+      "rebuilt_ckpt_0010_file": "ckpt_0010.bin",
+      "rebuilt_ckpt_0010_bytes": 337607,
+      "write_12_sessions_ms": 649.011,
+      "delete_and_rebuild_ckpt_ms": 40.341,
+      "fresh_ground_truth_state_sha256": "55a3cf355a5cdb3c0ad900ef5123452f7397426a32dd497cdca50f35bf6ead6d"
+    },
+    "restart_latency_split_ms": {
+      "in_process_store_reopen_ms": 35.289,
+      "fresh_subprocess_store_only_ms": 7131.956,
+      "fresh_subprocess_store_only_disk_reopen_ms": 269.816,
+      "fresh_subprocess_full_cold_ms": 21967.21,
+      "fresh_subprocess_full_cold_model_load_ms": 13404.252,
+      "fresh_subprocess_full_cold_disk_reopen_ms": 235.188,
+      "fresh_subprocess_full_cold_first_serve_ms": 1460.642
+    },
+    "in_process_reopen": {
+      "in_process_store_reopen_ms": 35.289,
+      "wal_scan_ms": 27.034,
+      "ckpt_load_ms": 2.568,
+      "tail_replay_ms": 4.371,
+      "committed_lsn": 13,
+      "wal_bytes": 4018839,
+      "loaded_ckpt_t": 10,
+      "loaded_ckpt_file": "ckpt_0010.bin",
+      "loaded_ckpt_non_empty": true,
+      "loaded_ckpt_bytes": 337607,
+      "loaded_ckpt_meta": {
+        "magic": "MDC9",
+        "version": 1,
+        "tenant_id": 1001,
+        "ckpt_t": 10,
+        "state_version": 13,
+        "generation": 1,
+        "max_seq": 10,
+        "raw_len": 360448,
+        "comp_len": 337541,
+        "file_bytes": 337607
+      },
+      "tail_replayed_sids": [
+        11,
+        12
+      ],
+      "deleted_sids": [
+        3
+      ],
+      "recovered_version": 13,
+      "state_max_abs_diff_vs_fresh_replay": 0.0,
+      "state_sha256": "55a3cf355a5cdb3c0ad900ef5123452f7397426a32dd497cdca50f35bf6ead6d"
+    },
+    "fresh_subprocess_store_only": {
+      "wall_ms": 7131.956,
+      "worker_pid": 753167,
+      "distinct_os_process": true,
+      "writer_load_ms": 183.718,
+      "disk_store_reopen_ms": 269.816,
+      "wal_scan_ms": 26.849,
+      "ckpt_load_ms": 3.313,
+      "tail_replay_ms": 237.633,
+      "loaded_ckpt_t": 10,
+      "loaded_ckpt_file": "ckpt_0010.bin",
+      "loaded_ckpt_non_empty": true,
+      "loaded_ckpt_bytes": 337607,
+      "loaded_ckpt_meta": {
+        "magic": "MDC9",
+        "version": 1,
+        "tenant_id": 1001,
+        "ckpt_t": 10,
+        "state_version": 13,
+        "generation": 1,
+        "max_seq": 10,
+        "raw_len": 360448,
+        "comp_len": 337541,
+        "file_bytes": 337607
+      },
+      "tail_replayed_sids": [
+        11,
+        12
+      ],
+      "deleted_sids": [
+        3
+      ],
+      "state_max_abs_diff_vs_fresh_replay": 0.0,
+      "state_sha256": "55a3cf355a5cdb3c0ad900ef5123452f7397426a32dd497cdca50f35bf6ead6d"
+    },
+    "fresh_subprocess_full_cold": {
+      "wall_ms": 21967.21,
+      "worker_pid": 753371,
+      "distinct_os_process": true,
+      "model_load_ms": 13404.252,
+      "disk_store_reopen_ms": 235.188,
+      "wal_scan_ms": 24.413,
+      "ckpt_load_ms": 3.115,
+      "tail_replay_ms": 206.182,
+      "rematerialize_bf16_lora_ms": 65.699,
+      "attach_ms": 0.831,
+      "first_request_serve_ms": 1460.642,
+      "loaded_ckpt_t": 10,
+      "loaded_ckpt_file": "ckpt_0010.bin",
+      "loaded_ckpt_non_empty": true,
+      "loaded_ckpt_bytes": 337607,
+      "loaded_ckpt_meta": {
+        "magic": "MDC9",
+        "version": 1,
+        "tenant_id": 1001,
+        "ckpt_t": 10,
+        "state_version": 13,
+        "generation": 1,
+        "max_seq": 10,
+        "raw_len": 360448,
+        "comp_len": 337541,
+        "file_bytes": 337607
+      },
+      "tail_replayed_sids": [
+        11,
+        12
+      ],
+      "deleted_sids": [
+        3
+      ],
+      "state_max_abs_diff_vs_fresh_replay": 0.0,
+      "state_sha256": "55a3cf355a5cdb3c0ad900ef5123452f7397426a32dd497cdca50f35bf6ead6d",
+      "qwen3_8b_all_32_step_logits_vs_fresh_replay": {
+        "num_steps_verified": 32,
+        "vocab_size": 151936,
+        "max_logit_diff_all_32_steps": 0.0,
+        "mean_step_max_logit_diff": 0.0,
+        "per_step_max_logit_diffs": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "all_32_tokens_identical_vs_fresh_replay": true,
+      "response_recovered": "Based on what I know about you — a tech enthusiast who loves nature, enjoys good food, and prefers a clean, efficient development environment — here's a tailored",
+      "response_fresh_replay": "Based on what I know about you — a tech enthusiast who loves nature, enjoys good food, and prefers a clean, efficient development environment — here's a tailored"
+    }
+  },
+  "all_invariants_passed": true,
+  "total_runtime_seconds": 125.73
+}

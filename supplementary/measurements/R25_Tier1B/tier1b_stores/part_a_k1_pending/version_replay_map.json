@@ -1,0 +1,53 @@
+{
+  "wal_file": "wal_gen1.jsonl",
+  "wal_file_sha256": "198e9494957d64ea6e7bb5a644ad6e74a751b5bdeababa67e70d8b04a11fb424",
+  "wal_records_verified": 4,
+  "versions_verified": 4,
+  "passed": true,
+  "version_map": {
+    "0:1": {
+      "uid": 0,
+      "version": 1,
+      "cseq": 1,
+      "op": "SEED",
+      "recorded_state_sha256": "c90fe572a198403f0934ee10383966396e056bf41b955e22eddc4f76c86a6e2d",
+      "replayed_state_sha256": "c90fe572a198403f0934ee10383966396e056bf41b955e22eddc4f76c86a6e2d",
+      "exact_match": true,
+      "delta_file": "delta_cseq000001.npy",
+      "delta_file_sha256": "632e9e988720a03f92337e6e9aefecea25a7721a9ee1523066cfef9ebe5b321d"
+    },
+    "1:1": {
+      "uid": 1,
+      "version": 1,
+      "cseq": 2,
+      "op": "SEED",
+      "recorded_state_sha256": "8ee87009d6c530c56cf9805074982b7286f89ce7361392119e7ecc60c3d842fd",
+      "replayed_state_sha256": "8ee87009d6c530c56cf9805074982b7286f89ce7361392119e7ecc60c3d842fd",
+      "exact_match": true,
+      "delta_file": "delta_cseq000002.npy",
+      "delta_file_sha256": "da6975a056285b673dde5aab939963a2b54ff9b2e4c3cc33a66ed3590ed32a24"
+    },
+    "2:1": {
+      "uid": 2,
+      "version": 1,
+      "cseq": 3,
+      "op": "SEED",
+      "recorded_state_sha256": "f6a2825284fb062f4d53a4341cf54d769ecd03c7266b4169dadc3b2ede6e951d",
+      "replayed_state_sha256": "f6a2825284fb062f4d53a4341cf54d769ecd03c7266b4169dadc3b2ede6e951d",
+      "exact_match": true,
+      "delta_file": "delta_cseq000003.npy",
+      "delta_file_sha256": "9c2287276aa64c1cfd90331d54002516d5f8cc01368c4ea5ca0775763e1e37ea"
+    },
+    "3:1": {
+      "uid": 3,
+      "version": 1,
+      "cseq": 4,
+      "op": "SEED",
+      "recorded_state_sha256": "1080ffeb2d2e884e4ac9efdce5501266676da7ed9dd9f9b142da8847c00363b9",
+      "replayed_state_sha256": "1080ffeb2d2e884e4ac9efdce5501266676da7ed9dd9f9b142da8847c00363b9",
+      "exact_match": true,
+      "delta_file": "delta_cseq000004.npy",
+      "delta_file_sha256": "ddb33ec3f8ecce5f68acc8caeb5f5e3dcff22db61e5aa1879fe0eda6ca41950b"
+    }
+  }
+}

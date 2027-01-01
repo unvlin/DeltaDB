@@ -1,0 +1,22 @@
+{"diff_vs_v1_oracle": 0.0, "dual_barrier_enforced": true, "passed": true, "published_to_tier1b": false, "reader_v1_sha256": "c90fe572a198403f0934ee10383966396e056bf41b955e22eddc4f76c86a6e2d", "stale_fills_rejected": 1, "test": "A1", "writer_v2_sha256": "5d8c0186289e33f98042176595e6479deb53d5e49275a0191807646806083d5f"}
+{"active_pins_after": 0, "diff_vs_v2_oracle": 0.0, "passed": true, "pinned_ver": 2, "test": "A2", "writer_ver": 3}
+{"compaction": {"generation": 2, "live_records": 2, "new_wal_bytes": 359, "old_wal_bytes": 1405, "scope": "metadata_jsonl_compaction_only_delta_sidecars_retained_for_audit"}, "passed": true, "pre_compact_wal_versions_verified": 4, "test": "A3", "v3_pinned_diff": 0.0, "v4_post_purge_diff": 0.0}
+{"final_version": 6, "passed": true, "retries": [0, 1], "test": "A4"}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": false, "slot_id": 0, "step": 0, "test": "A5_step", "uid": 0}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 1, "test": "A5_step", "uid": 1}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 2, "test": "A5_step", "uid": 2}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 3, "test": "A5_step", "uid": 3}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 4, "test": "A5_step", "uid": 0}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 5, "test": "A5_step", "uid": 1}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 6, "test": "A5_step", "uid": 2}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 7, "test": "A5_step", "uid": 3}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 8, "test": "A5_step", "uid": 0}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 9, "test": "A5_step", "uid": 1}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 10, "test": "A5_step", "uid": 2}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 11, "test": "A5_step", "uid": 3}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 12, "test": "A5_step", "uid": 0}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 13, "test": "A5_step", "uid": 1}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 14, "test": "A5_step", "uid": 2}
+{"pending_at_unpin": true, "reused_slot_with_pending_event": true, "slot_id": 0, "step": 15, "test": "A5_step", "uid": 3}
+{"active_pins_after": 0, "k_slots": 1, "max_logit_diff": 0.0, "passed": true, "slot_reuses_event_waited": 15, "slot_reuses_pending_event_observed": 15, "test": "A5_summary", "wal_versions_verified": 4}
+{"diff_vs_oracle": 0.0, "passed": true, "state_sha256": "8afb2b0346f18b62d1dc0617fbc31990f3efc9291ee0c864fc9a3d47fa5966c5", "test": "A6", "version": 6}
